@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora Supply — Product Catalog</title>
+  <style>
+    :root { --bg:#0f1115; --card:#171a21; --line:#242833; --txt:#e6e8ec; --mut:#8b93a1; --acc:#4f8cff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--txt); }
+    header { border-bottom:1px solid var(--line); padding:18px 32px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:18px; }
+    .logo { width:28px; height:28px; border-radius:6px; background:linear-gradient(135deg,#4f8cff,#7d5cff); }
+    nav a { color:var(--mut); text-decoration:none; margin-left:22px; font-size:14px; }
+    .wrap { max-width:1080px; margin:0 auto; padding:32px; }
+    h1 { font-size:22px; margin:0 0 4px; }
+    .sub { color:var(--mut); font-size:14px; margin-bottom:24px; }
+    .search { display:flex; gap:8px; margin-bottom:28px; }
+    .search input { flex:1; background:var(--card); border:1px solid var(--line); color:var(--txt); padding:10px 14px; border-radius:8px; font-size:14px; }
+    .search button { background:var(--acc); color:#fff; border:0; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+    .card h3 { margin:0 0 6px; font-size:16px; }
+    .cat { display:inline-block; font-size:11px; color:var(--acc); background:rgba(79,140,255,.1); padding:2px 8px; border-radius:20px; margin-bottom:10px; }
+    .price { font-size:18px; font-weight:600; margin:8px 0; }
+    .sku { color:var(--mut); font-size:12px; }
+    .desc { color:var(--mut); font-size:13px; margin:10px 0 0; line-height:1.5; }
+    .err { background:#2a1416; border:1px solid #5a2226; color:#f2a5ab; padding:12px 16px; border-radius:8px; margin-bottom:20px; font-size:13px; font-family:monospace; }
+    footer { border-top:1px solid var(--line); padding:24px 32px; color:var(--mut); font-size:12px; text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo"></div> Nexora Supply</div>
+    <nav>
+      <a href="/">Catalog</a>
+      <a href="/">Orders</a>
+      <a href="/">Suppliers</a>
+      <a href="/">Account</a>
+    </nav>
+  </header>
+  <div class="wrap">
+    <h1>Product Catalog</h1>
+    <div class="sub">Internal procurement catalog — hardware, networking &amp; infrastructure.</div>
+    <form class="search" action="/search" method="get">
+      <input type="text" name="category" placeholder="Filter by category (e.g. Networking)" value="{{ query or '' }}">
+      <button type="submit">Search</button>
+    </form>
+    {% if error %}<div class="err">Query error: {{ error }}</div>{% endif %}
+    <div class="grid">
+      {% for p in products %}
+      <div class="card">
+        <div class="cat">{{ p.category }}</div>
+        <h3>{{ p.name }}</h3>
+        <div class="price">${{ '%.2f'|format(p.price) }}</div>
+        <div class="sku">SKU: {{ p.sku }}</div>
+        <div class="desc">{{ p.description }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <footer>© 2026 Nexora Supply · Internal use only · support@nexora-supply.example</footer>
+</body>
+</html>

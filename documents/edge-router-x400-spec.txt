@@ -1,0 +1,5 @@
+Nexora Supply — Edge Router X400 Specification Sheet
+Model: NX-RTR-X400
+Throughput: 40 Gbps aggregate
+Uplinks: 4x 10GbE SFP+
+Power: dual redundant PSU

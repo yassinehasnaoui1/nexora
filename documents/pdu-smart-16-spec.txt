@@ -1,0 +1,5 @@
+Nexora Supply — PDU Smart 16-port Specification Sheet
+Model: NX-PDU-16
+Outlets: 16 managed C13
+Input: 230V / 16A
+Monitoring: per-outlet current metering
